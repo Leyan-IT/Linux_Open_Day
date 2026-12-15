@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Open Day</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <img class="hyper-logo" src="/HyperLogo.png" alt="Hyper Team">
+        <h1>Linux Open Day <span class="live-dot"></span></h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="tux-score hidden" id="tuxScoreWrap"><img src="/tux.svg" alt=""><span><b id="tuxScore">0</b> tux</span></div>
+        <div class="server-pill"><span id="connectionDot" class="status-dot"></span><span id="connectionText">جاري الاتصال...</span></div>
+      </div>
+    </header>
+
+    <section id="registerCard" class="card register-card">
+      <img class="linux-mascot" src="/tux.svg" alt="بطريق Linux" title="Tux, the Linux mascot — artwork by Larry Ewing">
+      <p class="mascot-credit">Tux by Larry Ewing</p>
+      <div class="intro">
+        <span class="number">01</span>
+        <div><h2>أهلاً بك!</h2><p>أدخل اسمك وكنيتك وسنتك الدراسية للانضمام.</p></div>
+      </div>
+      <form id="registerForm">
+        <label>الاسم
+          <input id="firstNameInput" required maxlength="30" placeholder="الاسم" autocomplete="given-name">
+        </label>
+        <label>الكنية
+          <input id="lastNameInput" required maxlength="30" placeholder="الكنية" autocomplete="family-name">
+        </label>
+        <label>السنة الدراسية
+          <select id="yearInput" required>
+            <option value="">اختر السنة</option><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>السنة الخامسة</option><option>دراسات عليا</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">دخول الصفحة <span>←</span></button>
+      </form>
+    </section>
+
+    <section id="homePage" class="hidden">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">WELCOME TO THE OPEN DAY</p>
+          <h2>أهلاً بك في عالم لينكس</h2>
+          <p>اجمع أكبر عدد من tux من خلال التعرف على الفعاليات واحصل على ستيكر مميز!!<br>اطلب الكود الصحيح من كل كورنر لتفتح لك الفعاليات والتحديات!</p>
+        </div>
+        <img src="/tux.svg" alt="Tux">
+      </div>
+
+      <section class="event-section">
+        <h3>فعاليات Linux Open Day</h3>
+        <div class="top-actions">
+          <button class="activity-card featured" data-open="workshop">
+            <span class="activity-icon">⌨</span><span><b>ورشة Linux for Programmers</b><small>غير نظرتك لنظم التشغيل وارقى بمستواك البرمجي!</small></span><span class="card-arrow">←</span>
+          </button>
+          <button class="activity-card" data-open="server">
+            <span class="activity-icon">⌬</span><span><b>سيرفر لينكس</b><small>كن جزءاً من سيرفر حقيقي واكتشف ما وراء الكواليس!</small></span><span class="card-arrow">←</span>
+          </button>
+        </div>
+        <div class="activity-grid">
+          <article class="activity-card large" data-open="distro">
+            <span class="activity-icon">◉</span>
+            <div><b>توزيعات لينكس</b><p>توزيعات مختلفة وتجارب جديدة بانتظارك!</p></div>
+            <span class="card-arrow">←</span>
+          </article>
+          <article class="activity-card large" data-open="gaming">
+            <span class="activity-icon">🎮</span>
+            <div><b>Gaming &amp; more</b><p>مقارنة حية لأداء الألعاب بين ويندوز ولينكس! والمزيد بانتظارك..</p></div>
+            <span class="card-arrow">←</span>
+          </article>
+          <article class="activity-card large" data-open="play">
+            <span class="activity-icon">🐟</span>
+            <div><b>Play</b><p>ألعاب تفاعلية بانتظارك في الكورنر التفاعلي!</p></div>
+            <span class="card-arrow">←</span>
+          </article>
+          <article class="activity-card large" data-open="challenge">
+            <span class="activity-icon">◆</span>
+            <div><b>تحدي المعلومات</b><p>اكتشف مستوى معرفتك بلينكس</p></div>
+            <span class="card-arrow">←</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="dashboard">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">LIVE RANKINGS</p>
+            <h3>لوحة المتصدرين</h3>
+          </div>
+          <span class="live-label"><span></span> مباشر</span>
+        </div>
+        <div class="leaderboard-card">
+          <div class="leaderboard-list" id="leaderboardList">
+            <p class="leaderboard-empty">جاري تحميل الترتيب...</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="activityPage" class="card activity-page hidden"></section>
+  </main>
+  <button class="dashboard-jump hidden" id="dashboardJump" type="button" aria-label="انتقل إلى لوحة المتصدرين">
+    <span>Dashboard</span><span class="dashboard-arrow">↓</span>
+  </button>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
